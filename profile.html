@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard — Spotly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="profile">
+  <header id="site-header" data-active="profile"></header>
+
+  <main>
+    <!-- Guest View (still displays locally saved favorites) -->
+    <section id="profile-guest" style="display:none;padding:48px 0 64px;">
+      <div class="container">
+        <div class="empty-state" style="margin-bottom:44px;">
+          <h3>Sign in to access your full dashboard</h3>
+          <p>Log in or create a demo account to manage your submitted reviews, edit your profile, and sync activity across sessions.</p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <a href="login.html?next=profile.html" class="btn btn-primary">Log In</a>
+            <a href="register.html" class="btn btn-outline">Create Account</a>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Saved Favorites on this Device</h2>
+            <p>Bookmarks saved in your browser remain available even before signing in.</p>
+          </div>
+          <a href="search.html" class="section-link">Explore more &rarr;</a>
+        </div>
+        <div class="cards-grid" id="guest-favorites-grid"></div>
+      </div>
+    </section>
+
+    <!-- Authenticated User Dashboard -->
+    <div id="profile-authenticated" style="display:none;">
+      <section class="dashboard-banner">
+        <div class="container">
+          <div class="profile-header" id="profile-header"></div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="tabs" role="tablist" aria-label="Profile sections">
+          <button type="button" class="tab-btn active" data-tab="reviews" role="tab">My Reviews</button>
+          <button type="button" class="tab-btn" data-tab="favorites" role="tab">Saved Favorites</button>
+          <button type="button" class="tab-btn" data-tab="settings" role="tab">Profile Settings</button>
+        </div>
+
+        <!-- Tab 1: My Reviews (with Edit & Delete) -->
+        <section class="tab-panel active" id="tab-reviews" role="tabpanel">
+          <div id="profile-reviews-list"></div>
+        </section>
+
+        <!-- Tab 2: Saved Favorites -->
+        <section class="tab-panel" id="tab-favorites" role="tabpanel">
+          <div class="cards-grid" id="profile-favorites-grid"></div>
+        </section>
+
+        <!-- Tab 3: Profile Management -->
+        <section class="tab-panel" id="tab-settings" role="tabpanel">
+          <div class="panel-card" style="max-width:620px;">
+            <h2 style="font-size:21px;margin-bottom:6px;">Edit Profile Details</h2>
+            <p style="color:var(--text-muted);font-size:14px;margin-bottom:20px;">Changes update your header, profile card, and author name on your existing reviews.</p>
+
+            <div class="alert" id="profile-alert" role="alert"></div>
+
+            <form id="profile-settings-form">
+              <div class="form-group">
+                <label for="prof-name">Display Name</label>
+                <input type="text" id="prof-name" class="form-control" required>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="prof-city">City / Neighborhood</label>
+                  <input type="text" id="prof-city" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label for="prof-category">Favorite Category</label>
+                  <select id="prof-category" class="form-control"></select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="prof-bio">Bio</label>
+                <textarea id="prof-bio" class="form-control" placeholder="Tell neighbors what kind of places you love reviewing..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/reviews.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

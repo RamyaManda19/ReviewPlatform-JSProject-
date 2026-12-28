@@ -215,6 +215,11 @@
     gap: 0;
   }
 
+  .admin-cat-form {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
   .profile-stats {
     width: 100%;
     justify-content: space-between;

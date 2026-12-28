@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Spotly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="register">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="auth-wrapper">
+      <!-- Form Pane -->
+      <section class="auth-form-pane">
+        <div class="auth-card">
+          <h1>Join Spotly</h1>
+          <p class="auth-sub">Already have an account? <a href="login.html">Log in here</a></p>
+
+          <div class="alert" id="register-alert" role="alert"></div>
+
+          <form id="register-form" novalidate>
+            <div class="form-group">
+              <label for="reg-name">Full Name *</label>
+              <input type="text" id="reg-name" class="form-control" placeholder="Jordan Patel" autocomplete="name" required>
+              <span class="form-error" id="reg-name-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email">Email Address *</label>
+              <input type="email" id="reg-email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
+              <span class="form-error" id="reg-email-error"></span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="reg-city">City / Neighborhood *</label>
+                <input type="text" id="reg-city" class="form-control" placeholder="San Francisco, CA" required>
+                <span class="form-error" id="reg-city-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="reg-category">Favorite Category</label>
+                <select id="reg-category" class="form-control"></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-bio">Short Profile Bio (Optional)</label>
+              <input type="text" id="reg-bio" class="form-control" placeholder="Food lover, coffee snob, weekend hiker...">
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="reg-password">Password *</label>
+                <div class="password-wrap">
+                  <input type="password" id="reg-password" class="form-control" placeholder="Min. 6 characters" autocomplete="new-password" required>
+                  <button type="button" class="password-toggle" data-toggle-password="reg-password">Show</button>
+                </div>
+                <span class="form-error" id="reg-password-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="reg-confirm">Confirm Password *</label>
+                <div class="password-wrap">
+                  <input type="password" id="reg-confirm" class="form-control" placeholder="Repeat password" autocomplete="new-password" required>
+                  <button type="button" class="password-toggle" data-toggle-password="reg-confirm">Show</button>
+                </div>
+                <span class="form-error" id="reg-confirm-error"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:8px;">Create Account &amp; Profile</button>
+            <p class="form-hint" style="margin-top:12px;text-align:center;">Demo accounts are stored strictly in your browser using localStorage.</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Visual Side Pane -->
+      <aside class="auth-visual-pane" aria-hidden="true">
+        <img src="assets/images/biz-sushi.jpg" alt="Freshly crafted sushi platter">
+        <div class="auth-visual-overlay"></div>
+        <div class="auth-quote">
+          <blockquote>&ldquo;Save favorite spots, share real photos, and help your city eat and shop better.&rdquo;</blockquote>
+          <cite>Build your personal Spotly profile in under a minute</cite>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

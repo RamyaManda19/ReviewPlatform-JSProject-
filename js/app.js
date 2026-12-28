@@ -32,7 +32,7 @@ const Spotly = (function () {
   ];
 
   /* ------------------------------------------------------------------------
-     18 Realistic Sample Businesses
+     20 Realistic Sample Businesses
      ------------------------------------------------------------------------ */
   const BUSINESSES = [
     {

@@ -2578,6 +2578,13 @@ textarea.form-control {
   padding: 24px;
 }
 
+.admin-cat-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 160px auto;
+  gap: 12px;
+  align-items: end;
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */

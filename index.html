@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotly — Discover Local Restaurants, Cafes &amp; Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="home">
+  <!-- Transparent Hero Navigation Bar (rendered by app.js) -->
+  <header id="site-header" data-variant="hero" data-active="home"></header>
+
+  <main>
+    <!-- Hero Section with Dual Search -->
+    <section class="hero" aria-label="Discover local businesses">
+      <img src="assets/images/hero-dining.jpg" alt="Warm inviting restaurant dining room at dusk" class="hero-bg">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          <span>Honest community reviews across 8 categories</span>
+        </div>
+        <h1>Find the best spots right around you</h1>
+        <p class="hero-subtitle">Explore top-rated restaurants, specialty coffee bars, boutiques, hotels, spas, and trusted local services reviewed by real neighbors.</p>
+
+        <form class="hero-search" action="search.html" method="GET" role="search">
+          <div class="hero-search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <div class="hero-search-input-wrap">
+              <label for="hero-q" class="hero-search-label">What are you looking for?</label>
+              <input id="hero-q" name="q" type="text" placeholder="Pizza, sushi, coffee, spas...">
+            </div>
+          </div>
+          <div class="hero-search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div class="hero-search-input-wrap">
+              <label for="hero-loc" class="hero-search-label">Location</label>
+              <input id="hero-loc" name="loc" type="text" placeholder="San Francisco, Austin, Oakland...">
+            </div>
+          </div>
+          <button type="submit" class="hero-search-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Search</span>
+          </button>
+        </form>
+
+        <div class="hero-quick-links">
+          <a href="search.html?cat=restaurants" class="hero-pill">Restaurants</a>
+          <a href="search.html?cat=coffee" class="hero-pill">Coffee &amp; Tea</a>
+          <a href="search.html?cat=shopping" class="hero-pill">Shopping</a>
+          <a href="search.html?cat=hotels" class="hero-pill">Hotels</a>
+          <a href="search.html?cat=beauty" class="hero-pill">Beauty &amp; Spas</a>
+          <a href="search.html?cat=home" class="hero-pill">Home Services</a>
+        </div>
+      </div>
+
+      <div class="hero-caption">
+        <strong>Featured Atmosphere</strong>
+        <span>San Francisco, Oakland, Berkeley, Austin &amp; more</span>
+      </div>
+    </section>
+
+    <!-- Live Platform Stats Strip -->
+    <section aria-label="Platform highlights">
+      <div class="container">
+        <div class="stats-strip">
+          <div class="stat-item">
+            <span class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <div class="stat-value" id="stat-businesses">20+</div>
+              <div class="stat-label">Curated Local Places</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.88 6.5.94-4.7 4.58 1.11 6.47L12 17.4l-5.81 3.07 1.11-6.47-4.7-4.58 6.5-.94L12 2.6z"/></svg>
+            </span>
+            <div>
+              <div class="stat-value" id="stat-reviews">24</div>
+              <div class="stat-label">Community Reviews</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </span>
+            <div>
+              <div class="stat-value" id="stat-categories">8</div>
+              <div class="stat-label">Business Categories</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div>
+              <div class="stat-value">100%</div>
+              <div class="stat-label">Moderated &amp; Transparent</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Browse Categories</h2>
+            <p>Jump straight into the services and dining styles people love most.</p>
+          </div>
+          <a href="search.html" class="section-link">Explore all listings &rarr;</a>
+        </div>
+        <div class="categories-grid" id="home-categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- Popular Businesses -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Popular Nearby</h2>
+            <p>Local favorites trending right now based on community reviews and ratings.</p>
+          </div>
+          <a href="search.html?sort=reviews" class="section-link">See most reviewed &rarr;</a>
+        </div>
+        <div class="cards-grid" id="home-popular-grid"></div>
+      </div>
+    </section>
+
+    <!-- Recommended Highest Rated -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Recommended For You</h2>
+            <p>Standout spots across hotels, spas, home services, and neighborhood gems.</p>
+          </div>
+          <a href="search.html?sort=rating" class="section-link">View highest rated &rarr;</a>
+        </div>
+        <div class="cards-grid" id="home-recommended-grid"></div>
+      </div>
+    </section>
+
+    <!-- Recent Community Activity -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Recent Reviews</h2>
+            <p>Fresh stories and star ratings straight from the Spotly community.</p>
+          </div>
+          <a href="business.html?id=b-1#write-review" class="section-link">Write a review &rarr;</a>
+        </div>
+        <div class="activity-grid" id="home-activity-grid"></div>
+      </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Share your favorite local discoveries</h2>
+            <p>Create a free account to bookmark go-to spots, write detailed reviews with optional photos, and manage your contributions anytime from your personal dashboard.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="register.html" class="btn btn-primary btn-lg">Create Free Account</a>
+            <a href="login.html" class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.4);">Log In</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

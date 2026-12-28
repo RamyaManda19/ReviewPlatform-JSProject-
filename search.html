@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore &amp; Search — Spotly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="search">
+  <header id="site-header" data-active="search"></header>
+
+  <main>
+    <div class="filter-backdrop" id="filter-backdrop"></div>
+
+    <div class="container search-page-layout">
+      <!-- Left Filter Sidebar -->
+      <aside class="filter-sidebar" id="filter-sidebar" aria-label="Search filters">
+        <div class="filter-head">
+          <h2>Filters</h2>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button type="button" class="filter-clear-link" id="clear-filters-btn">Clear all</button>
+            <button type="button" class="modal-close mobile-filter-btn" id="filter-close-btn" aria-label="Close filters">&times;</button>
+          </div>
+        </div>
+
+        <!-- Open Now Toggle -->
+        <div class="filter-group">
+          <label class="switch-row" for="filter-open-now">
+            <span>Open Now</span>
+            <input type="checkbox" id="filter-open-now">
+          </label>
+        </div>
+
+        <!-- Price Range Pills -->
+        <div class="filter-group">
+          <h3>Price Range</h3>
+          <div class="price-pills" role="group" aria-label="Filter by price range">
+            <button type="button" class="pill-toggle" data-price-pill="1">$</button>
+            <button type="button" class="pill-toggle" data-price-pill="2">$$</button>
+            <button type="button" class="pill-toggle" data-price-pill="3">$$$</button>
+            <button type="button" class="pill-toggle" data-price-pill="4">$$$$</button>
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-group">
+          <h3>Category</h3>
+          <div class="filter-list" id="filter-categories"></div>
+        </div>
+
+        <!-- Minimum Rating Filter -->
+        <div class="filter-group">
+          <h3>Minimum Rating</h3>
+          <div class="filter-list">
+            <label class="filter-option">
+              <input type="radio" name="filter-rating" value="0" checked>
+              <span>Any Rating</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="filter-rating" value="4.5">
+              <span>4.5+ Stars</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="filter-rating" value="4">
+              <span>4.0+ Stars</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="filter-rating" value="3">
+              <span>3.0+ Stars</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Distance Filter -->
+        <div class="filter-group">
+          <h3>Distance</h3>
+          <div class="filter-list">
+            <label class="filter-option">
+              <input type="radio" name="filter-dist" value="0" checked>
+              <span>Any Distance</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="filter-dist" value="1">
+              <span>Within 1 mile</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="filter-dist" value="3">
+              <span>Within 3 miles</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="filter-dist" value="5">
+              <span>Within 5 miles</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Results Column -->
+      <section aria-label="Search results">
+        <div class="results-toolbar">
+          <div class="results-title">
+            <h1 id="results-heading">Explore Local Businesses</h1>
+            <p id="results-count">Loading listings...</p>
+          </div>
+
+          <div class="toolbar-controls">
+            <button type="button" class="btn btn-outline btn-sm mobile-filter-btn" id="mobile-filter-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              <span>Filters</span>
+            </button>
+
+            <label for="sort-select" class="sr-only">Sort results</label>
+            <select id="sort-select" class="sort-select">
+              <option value="recommended">Sort: Recommended</option>
+              <option value="rating">Sort: Highest Rated</option>
+              <option value="reviews">Sort: Most Reviewed</option>
+              <option value="distance">Sort: Nearest Distance</option>
+            </select>
+
+            <div class="view-toggle" role="group" aria-label="Result view mode">
+              <button type="button" data-view-btn="list" title="List view" aria-label="List view">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              </button>
+              <button type="button" data-view-btn="grid" title="Grid view" aria-label="Grid view">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Filter Chips -->
+        <div class="active-chips" id="active-chips"></div>
+
+        <!-- Dynamic Cards List/Grid -->
+        <div id="results-container" class="results-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
